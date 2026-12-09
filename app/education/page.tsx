@@ -10,22 +10,22 @@ export const metadata: Metadata = {
 
 const CERTIFICATES = [
   {
-    title: "Full-Stack Web & Software Engineering",
-    issuer: "Dicoding Academy",
-    date: "2024",
-    skills: ["REST API", "Database Design", "Clean Architecture", "Testing"],
+    title: "Top 10 Kategori Web Development — Informatics Event 2.0",
+    issuer: "HM-TIF FTI UNISSULA",
+    date: "Sep 2026",
+    skills: ["Web Development", "Top 10 Nasional", "Frontend Architecture"],
+  },
+  {
+    title: "Web Development Competition UINIC 8.0",
+    issuer: "HMPS Informatika UIN Sunan Kalijaga",
+    date: "Nov 2026",
+    skills: ["Interconnected Web", "Digital Ecosystem", "Modern Web Dev"],
   },
   {
     title: "Azure AI Fundamentals (AI-900) Certification",
     issuer: "Microsoft x KOMDIGI",
     date: "2025",
     skills: ["Cloud Concepts", "Machine Learning", "Computer Vision", "NLP"],
-  },
-  {
-    title: "Advanced JavaScript & TypeScript Architecture",
-    issuer: "Meta / Coursera",
-    date: "2023",
-    skills: ["State Management", "Type Safety", "Full-Stack React", "Design Patterns"],
   },
 ];
 

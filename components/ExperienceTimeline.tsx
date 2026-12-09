@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ExperienceItem, EDUCATION_TIMELINE, EducationItem } from "@/lib/data";
+import { ExperienceItem, EDUCATION_TIMELINE } from "@/lib/data";
 import SpotlightCard from "@/components/SpotlightCard";
 
 interface ExperienceTimelineProps {
@@ -27,7 +27,7 @@ export default function ExperienceTimeline({
   lang = "id",
 }: ExperienceTimelineProps) {
   const [activeFilter, setActiveFilter] = useState<TimelineFilter>("all");
-  const [activeIndices, setActiveIndices] = useState<number[]>([]);
+  const [activeIndices, setActiveIndices] = useState<number[]>([0]);
   const containerRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -52,11 +52,12 @@ export default function ExperienceTimeline({
       organization: edu.institution,
       description: [edu.description],
       tech:
-        edu.type === "Certification"
+        edu.tags ??
+        (edu.type === "Certification"
           ? ["Cloud", "AI-900", "Fundamentals"]
           : edu.type === "Achievement"
           ? ["Inovasi", "UI/UX", "SIJA"]
-          : ["Software Engineering", "Web Dev", "Networking"],
+          : ["Software Engineering", "Web Dev", "Networking"]),
       badge:
         edu.type === "Education"
           ? lang === "id"
@@ -81,12 +82,14 @@ export default function ExperienceTimeline({
     return unifiedData;
   }, [unifiedData, activeFilter]);
 
+  const handleFilterChange = (filter: TimelineFilter) => {
+    setActiveFilter(filter);
+    setActiveIndices([0]);
+  };
+
   // Observer to trigger glowing active state as nodes scroll into viewport
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
-
-    // Reset active indices on filter change
-    setActiveIndices([0]);
 
     itemRefs.current.forEach((el, index) => {
       if (!el) return;
@@ -118,7 +121,7 @@ export default function ExperienceTimeline({
       <div className="flex flex-wrap items-center justify-center gap-2.5">
         <button
           type="button"
-          onClick={() => setActiveFilter("all")}
+          onClick={() => handleFilterChange("all")}
           className={`px-5 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 cursor-pointer ${
             activeFilter === "all"
               ? "bg-amber-500 text-zinc-950 font-bold shadow-lg shadow-amber-500/25 scale-102"
@@ -130,7 +133,7 @@ export default function ExperienceTimeline({
 
         <button
           type="button"
-          onClick={() => setActiveFilter("experience")}
+          onClick={() => handleFilterChange("experience")}
           className={`px-5 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 cursor-pointer ${
             activeFilter === "experience"
               ? "bg-amber-500 text-zinc-950 font-bold shadow-lg shadow-amber-500/25 scale-102"
@@ -143,7 +146,7 @@ export default function ExperienceTimeline({
 
         <button
           type="button"
-          onClick={() => setActiveFilter("education")}
+          onClick={() => handleFilterChange("education")}
           className={`px-5 py-2 rounded-full text-xs font-mono font-medium transition-all duration-300 cursor-pointer ${
             activeFilter === "education"
               ? "bg-amber-500 text-zinc-950 font-bold shadow-lg shadow-amber-500/25 scale-102"

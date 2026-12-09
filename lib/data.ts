@@ -38,6 +38,7 @@ export interface EducationItem {
   institution: string;
   period: string;
   description: string;
+  tags?: string[];
 }
 
 export interface ProjectItem {
@@ -66,6 +67,42 @@ export const TECH_STACK: TechItem[] = [
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: "informatics-event-2-unissula-2026",
+    title: "Top 10 Kategori Web Development — Informatics Event 2.0",
+    category: "kompetisi",
+    categoryLabel: "Kompetisi Web Development",
+    issuer: "Himpunan Mahasiswa Teknik Informatika UNISSULA",
+    recipient: "Raka Febrian Ardi Pratama",
+    date: "26 September 2026",
+    year: "2026",
+    credentialId: "026/PESERTA/INFORMATICSEVENT/HM-TIF/FTI/SA/IX/2026",
+    image: "/image sertif/informatics-event-2-unissula-2026.jpg",
+    description: "Meraih peringkat Top 10 Kategori Web Development pada ajang perlombaan Informatics Event 2.0 yang diselenggarakan oleh Himpunan Mahasiswa Teknik Informatika (HM-TIF) FTI UNISSULA Semarang.",
+    highlights: ["Top 10 Web Development", "HM-TIF FTI UNISSULA", "Kompetisi Nasional 2026"],
+    badge: "Top 10 Web Dev",
+    badgeColor: "bg-[#B49A67]/15 border-[#B49A67]/30 text-[#B49A67]",
+    accentGlow: "from-[#B49A67]/15 via-[#182A25]/40 to-transparent",
+    featured: true,
+  },
+  {
+    id: "uinic-8-web-dev-2026",
+    title: "Web Development Competition UINIC 8.0",
+    category: "kompetisi",
+    categoryLabel: "Kompetisi Web Development",
+    issuer: "HMPS Informatika UIN Sunan Kalijaga",
+    recipient: "Raka Febrian Ardi Pratama",
+    date: "November 2026",
+    year: "2026",
+    credentialId: "805.539/B-1/UINIC/HMPS-IT/UIN-SK/XI/2026",
+    image: "/image sertif/uinic-8-web-dev-2026.png",
+    description: "Peserta Web Development Competition UINIC 8.0 bertema 'Engineering Interconnected Web Solutions to Empower Digital Ecosystems' yang diselenggarakan oleh HMPS Informatika UIN Sunan Kalijaga.",
+    highlights: ["Web Development Competition", "Interconnected Web Solutions", "UINIC 8.0 UIN-SK"],
+    badge: "UINIC 8.0 2026",
+    badgeColor: "bg-[#B49A67]/15 border-[#B49A67]/30 text-[#B49A67]",
+    accentGlow: "from-[#B49A67]/15 via-[#182A25]/40 to-transparent",
+    featured: true,
+  },
   {
     id: "sija-best-project-2026",
     title: "Project Terbaik 3 — Ide Project Aplikasi Desa Sawotratap",
@@ -216,13 +253,31 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
     institution: "SMK Telkom Sidoarjo",
     period: "2023 - Sekarang",
     description: "Fokus pada Rekayasa Perangkat Lunak, Struktur Data, Pemrograman Web Modern, Jaringan Komputer, dan Cloud.",
+    tags: ["Software Engineering", "Web Dev", "Cloud & Networking"],
+  },
+  {
+    type: "Achievement",
+    title: "Top 10 Kategori Web Development — Informatics Event 2.0",
+    institution: "HM-TIF FTI UNISSULA Semarang",
+    period: "September 2026",
+    description: "Berhasil menembus jajaran Top 10 Kategori Web Development dalam perlombaan pengembangan web nasional Informatics Event 2.0.",
+    tags: ["Web Development", "Top 10", "UNISSULA"],
+  },
+  {
+    type: "Achievement",
+    title: "Web Development Competition UINIC 8.0",
+    institution: "HMPS Informatika UIN Sunan Kalijaga",
+    period: "November 2026",
+    description: "Berpartisipasi dalam Web Development Competition UINIC 8.0 bertema 'Engineering Interconnected Web Solutions to Empower Digital Ecosystems'.",
+    tags: ["Web Development", "Digital Ecosystem", "UINIC 8.0"],
   },
   {
     type: "Achievement",
     title: "Project Terbaik 3 Ujian Kenaikan Level 2 SIJA",
     institution: "SMK Telkom Sidoarjo",
-    period: "2026",
+    period: "Juni 2026",
     description: "Penghargaan atas ide project inovatif digitalisasi sistem pelayanan Desa Sawotratap.",
+    tags: ["Inovasi", "UI/UX", "SIJA"],
   },
   {
     type: "Achievement",

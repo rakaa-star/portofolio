@@ -28,6 +28,9 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Engineering Workflow Active Stage
+  const [activePrinciple, setActivePrinciple] = useState(0);
+
   // Contact Form State (Supabase) & UI State
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -383,7 +386,7 @@ export default function Home() {
                   <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#0A0A0C]/90 text-amber-400 border border-white/10 backdrop-blur-md shadow-md">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      AVAILABLE Q2/Q3
+                      AVAILABLE 2026
                     </span>
 
                     <span className="font-mono text-[10px] text-white px-2.5 py-1 rounded-full bg-[#0A0A0C]/90 border border-white/10 backdrop-blur-md">
@@ -459,77 +462,176 @@ export default function Home() {
       <TechMarquee />
 
       {/* ========================================================================= */}
-      {/* 3. SECTION 01: PHILOSOPHY & PRINCIPLES                                    */}
+      {/* 3. SECTION 01: PHILOSOPHY & SYSTEM WORKFLOW PIPELINE                      */}
       {/* ========================================================================= */}
-      <section id="about" className="max-w-6xl mx-auto px-5 sm:px-8 space-y-14 scroll-mt-32">
-        <div className="space-y-4" data-aos="fade-up">
-          <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] text-amber-400">
-            <span className="w-8 h-px bg-amber-400" />
-            <span>01 / ENGINEERING PHILOSOPHY</span>
+      <section id="about" className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12 scroll-mt-32">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.08] pb-6" data-aos="fade-up">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] text-amber-400">
+              <span className="w-8 h-px bg-amber-400" />
+              <span>01 / ENGINEERING PHILOSOPHY</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-sans font-bold text-white tracking-tight">
+              {t.about.principalsTitle}
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base max-w-2xl font-sans leading-relaxed">
+              {t.about.principalsSubtitle}
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-sans font-bold text-white tracking-tight">
-            {t.about.principalsTitle}
-          </h2>
-          <p className="text-slate-400 text-sm sm:text-base max-w-2xl font-sans leading-relaxed">
-            {t.about.principalsSubtitle}
-          </p>
+
+          <div className="flex items-center gap-2.5 self-start md:self-auto px-3.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-[11px] font-mono text-zinc-300 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+            <span className="text-zinc-400">WORKFLOW:</span>
+            <span className="text-amber-400 font-semibold">
+              STAGE 0{activePrinciple + 1} / 0{EDITORIAL_PRINCIPLES.length}
+            </span>
+          </div>
         </div>
 
-        {/* 4 Pillars Grid with Glare & Scroll Reveal */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
-          {EDITORIAL_PRINCIPLES.map((principle, idx) => (
-            <ScrollCardReveal
-              key={idx}
-              delay={idx * 80}
-              rotation={idx % 2 === 0 ? 0.6 : -0.6}
-            >
-              <GlareCard className="p-7 sm:p-9 h-full flex flex-col justify-between">
-                <div className="space-y-6">
-                  {/* Top Bar: Editorial index & Subtitle */}
-                  <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
+        {/* Connected System Workflow Pipeline (Borderless Editorial Flow) */}
+        <div className="relative" data-aos="fade-up">
+          {/* Desktop Continuous Pipeline Track */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block absolute top-4 left-0 right-0 h-px bg-white/[0.08]"
+          >
+            <div
+              className="h-full bg-gradient-to-r from-amber-500/80 via-amber-400 to-amber-300/60 transition-all duration-500 ease-out shadow-[0_0_12px_rgba(245,158,11,0.45)]"
+              style={{
+                width: `${((activePrinciple + 1) / EDITORIAL_PRINCIPLES.length) * 100}%`,
+              }}
+            />
+          </div>
+
+          {/* 4-Stage Pipeline Grid */}
+          <div className="relative grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6 pl-6 lg:pl-0 border-l lg:border-l-0 border-white/[0.1]">
+            {EDITORIAL_PRINCIPLES.map((principle, idx) => {
+              const isPassed = idx <= activePrinciple;
+              const isCurrent = idx === activePrinciple;
+
+              return (
+                <div
+                  key={idx}
+                  onMouseEnter={() => setActivePrinciple(idx)}
+                  onClick={() => setActivePrinciple(idx)}
+                  className="relative group cursor-pointer lg:pt-11 transition-all duration-300"
+                >
+                  {/* Mobile Timeline Node Marker */}
+                  <div
+                    aria-hidden="true"
+                    className={`lg:hidden absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
+                      isCurrent
+                        ? "bg-amber-400 border-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.8)] scale-110"
+                        : isPassed
+                        ? "bg-[#0A0A0C] border-amber-400"
+                        : "bg-[#0A0A0C] border-white/25"
+                    }`}
+                  />
+
+                  {/* Desktop Pipeline Node + Connector Arrow */}
+                  <div className="hidden lg:flex items-center justify-between absolute top-0 left-0 right-0 h-8">
                     <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs font-semibold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded">
-                        SEC.{principle.number}
+                      <span
+                        className={`w-8 h-8 rounded-full border font-mono text-xs font-bold flex items-center justify-center transition-all duration-300 ${
+                          isCurrent
+                            ? "bg-amber-400 text-zinc-950 border-amber-300 shadow-[0_0_18px_rgba(245,158,11,0.5)] scale-105"
+                            : isPassed
+                            ? "bg-[#0A0A0C] text-amber-400 border-amber-400/60"
+                            : "bg-[#0A0A0C] text-zinc-500 border-white/15 group-hover:border-amber-400/40 group-hover:text-zinc-300"
+                        }`}
+                      >
+                        {principle.number}
                       </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400/60" />
+
+                      <span
+                        className={`text-[10px] font-mono uppercase tracking-widest px-2 py-0.5 rounded bg-[#0A0A0C] transition-colors duration-300 ${
+                          isCurrent ? "text-amber-400" : "text-zinc-500"
+                        }`}
+                      >
+                        STEP_{principle.number}
+                      </span>
                     </div>
-                    <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">
-                      {principle.subtitle}
-                    </span>
+
+                    {idx < EDITORIAL_PRINCIPLES.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className={`pr-2 text-xs font-mono transition-all duration-300 ${
+                          idx < activePrinciple
+                            ? "text-amber-400 translate-x-0.5"
+                            : "text-zinc-600"
+                        }`}
+                      >
+                        →
+                      </span>
+                    )}
                   </div>
 
-                  {/* Main Editorial Title & Description */}
-                  <div className="space-y-3">
-                    <h3 className="text-xl sm:text-2xl font-serif font-bold text-white tracking-tight leading-snug group-hover:text-amber-400 transition-colors duration-300">
+                  {/* Stage Content (Clean Borderless Flow) */}
+                  <div
+                    className={`space-y-3 lg:pr-3 transition-opacity duration-300 ${
+                      isCurrent ? "opacity-100" : "opacity-75 group-hover:opacity-100"
+                    }`}
+                  >
+                    {/* Mobile Step Tag & Domain Subtitle */}
+                    <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider">
+                      <span className="lg:hidden text-amber-400 font-bold">
+                        {principle.number} {"//"}
+                      </span>
+                      <span
+                        className={`transition-colors duration-300 ${
+                          isCurrent ? "text-amber-400/90" : "text-zinc-500"
+                        }`}
+                      >
+                        {principle.subtitle}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3
+                      className={`text-lg sm:text-xl font-serif font-bold tracking-tight leading-snug transition-colors duration-300 ${
+                        isCurrent
+                          ? "text-white"
+                          : "text-zinc-200 group-hover:text-white"
+                      }`}
+                    >
                       {principle.title}
                     </h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed font-sans font-normal">
+
+                    {/* Description */}
+                    <p className="text-zinc-400 text-xs sm:text-[13px] leading-relaxed font-sans font-normal">
                       {principle.description}
                     </p>
+
+                    {/* Minimal Inline Focus Metadata (No Heavy Pill Boxes) */}
+                    <div className="pt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-zinc-500">
+                      {principle.tags.map((tag, tIdx) => (
+                        <React.Fragment key={tIdx}>
+                          <span
+                            className={`transition-colors duration-300 ${
+                              isCurrent ? "text-zinc-300" : "group-hover:text-zinc-300"
+                            }`}
+                          >
+                            {tag}
+                          </span>
+                          {tIdx < principle.tags.length - 1 && (
+                            <span className="text-amber-400/50">•</span>
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
                 </div>
-
-                {/* Bottom Tags */}
-                <div className="flex flex-wrap gap-2 pt-5 mt-6 border-t border-white/[0.06]">
-                  {principle.tags.map((tag, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="text-[11px] font-mono px-3 py-1 rounded-md bg-white/[0.03] text-zinc-300 border border-white/[0.07] group-hover:border-amber-400/20 transition-colors"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </GlareCard>
-            </ScrollCardReveal>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. SECTION 02: TECHNICAL INDEX (Grouped by Domains & 3D Core)             */}
       {/* ========================================================================= */}
-        <section className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+      {/* 4. SECTION 02: TECHNICAL INDEX (Grouped by Domains)                       */}
+      {/* ========================================================================= */}
+        <section className="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.08] pb-6" data-aos="fade-up">
             <div className="space-y-2">
               <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.25em] text-amber-400">
@@ -546,7 +648,7 @@ export default function Home() {
 
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono text-amber-400 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                Interactive 3D Technology Mesh
+                Structured by Engineering Domain
               </span>
             </div>
           </div>

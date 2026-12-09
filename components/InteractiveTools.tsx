@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { TechIcon } from "@/components/TechIcon";
-import TechStack3DViewer from "@/components/TechStack3DViewer";
 
 interface TechGroup {
   category: "frontend" | "backend" | "database" | "design" | "tools";
@@ -92,7 +91,6 @@ interface InteractiveToolsProps {
 
 export default function InteractiveTools({ }: InteractiveToolsProps) {
   const [activeTab, setActiveTab] = useState<string>("all");
-  const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   const filteredGroups =
     activeTab === "all"
@@ -100,16 +98,17 @@ export default function InteractiveTools({ }: InteractiveToolsProps) {
       : TECH_INDEX_GROUPS.filter((group) => group.category === activeTab);
 
   return (
-    <div className="space-y-10 max-w-7xl mx-auto">
+    <div className="space-y-8 max-w-6xl mx-auto">
       {/* Category Filter Tabs */}
       <div className="flex flex-wrap items-center justify-start gap-2 border-b border-white/[0.07] pb-4">
         <button
           type="button"
           onClick={() => setActiveTab("all")}
-          className={`px-4 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-all duration-300 cursor-pointer ${activeTab === "all"
-            ? "bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-400/20"
-            : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
-            }`}
+          className={`px-4 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+            activeTab === "all"
+              ? "bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-400/20"
+              : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
+          }`}
         >
           All Architectures
         </button>
@@ -119,37 +118,37 @@ export default function InteractiveTools({ }: InteractiveToolsProps) {
             key={group.category}
             type="button"
             onClick={() => setActiveTab(group.category)}
-            className={`px-4 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-all duration-300 cursor-pointer ${activeTab === group.category
-              ? "bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-400/20"
-              : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
-              }`}
+            className={`px-4 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+              activeTab === group.category
+                ? "bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-400/20"
+                : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
+            }`}
           >
             {group.categoryLabelEn}
           </button>
         ))}
       </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
-        {/* Top Hairline accent */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent"
-        />
-
-        {/* LEFT AREA: STRUCTURED TECHNOLOGY GROUPS */}
-        <div className="lg:col-span-7 space-y-6">
-          {filteredGroups.map((group) => (
+      {/* Structured Technology Groups Grid */}
+      <div
+        className={`grid gap-6 ${
+          filteredGroups.length > 1
+            ? "grid-cols-1 lg:grid-cols-2"
+            : "grid-cols-1"
+        }`}
+      >
+        {filteredGroups.map((group) => (
+          <div
+            key={group.category}
+            className="rounded-2xl bg-[#0c0c0e]/95 backdrop-blur-md border border-white/[0.08] p-5 sm:p-6 space-y-4 hover:border-amber-400/25 transition-all duration-300 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)] group relative overflow-hidden flex flex-col justify-between"
+          >
+            {/* Top Hairline Accent */}
             <div
-              key={group.category}
-              className="rounded-2xl bg-[#0c0c0e]/95 backdrop-blur-md border border-white/[0.08] p-5 sm:p-6 space-y-4 hover:border-amber-400/25 transition-all duration-300 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)] group relative overflow-hidden"
-            >
-              {/* Top Hairline Accent */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent group-hover:via-amber-400/30 transition-all duration-500"
-              />
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent group-hover:via-amber-400/30 transition-all duration-500"
+            />
 
+            <div className="space-y-4">
               {/* Group Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.07] pb-3.5">
                 <div className="flex items-center gap-2.5">
@@ -178,99 +177,39 @@ export default function InteractiveTools({ }: InteractiveToolsProps) {
 
               {/* Technology Modules Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {group.items.map((item, i) => {
-                  const isHovered = hoveredTech === item.name;
-
-                  return (
-                    <div
-                      key={i}
-                      onMouseEnter={() => setHoveredTech(item.name)}
-                      onMouseLeave={() => setHoveredTech(null)}
-                      className={`group/item flex items-center justify-between p-2.5 rounded-xl border transition-all duration-200 cursor-default ${isHovered
-                        ? "bg-amber-400/[0.07] border-amber-400/40 translate-x-1"
-                        : "bg-white/[0.02] border-white/[0.05] hover:border-amber-400/20 hover:bg-white/[0.04]"
-                        }`}
-                    >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-7 h-7 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover/item:border-amber-400/40 group-hover/item:bg-amber-400/[0.06] transition-colors">
-                          <TechIcon
-                            name={item.name}
-                            className="w-3.5 h-3.5 text-zinc-300 group-hover/item:text-amber-400 transition-colors"
-                          />
-                        </div>
-
-                        <div className="truncate">
-                          <p className="text-xs font-sans font-medium text-zinc-200 group-hover/item:text-white transition-colors truncate">
-                            {item.name}
-                          </p>
-
-                          <p className="text-[10px] font-mono text-zinc-500 truncate">
-                            {item.role}
-                          </p>
-                        </div>
+                {group.items.map((item, i) => (
+                  <div
+                    key={i}
+                    className="group/item flex items-center justify-between p-2.5 rounded-xl border bg-white/[0.02] border-white/[0.05] hover:border-amber-400/30 hover:bg-amber-400/[0.05] transition-all duration-200 cursor-default"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-7 h-7 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover/item:border-amber-400/40 group-hover/item:bg-amber-400/[0.06] transition-colors">
+                        <TechIcon
+                          name={item.name}
+                          className="w-3.5 h-3.5 text-zinc-300 group-hover/item:text-amber-400 transition-colors"
+                        />
                       </div>
 
-                      <span className="text-[10px] font-mono text-amber-400/80 px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.06] shrink-0 ml-2">
-                        {item.level}
-                      </span>
+                      <div className="truncate">
+                        <p className="text-xs font-sans font-medium text-zinc-200 group-hover/item:text-white transition-colors truncate">
+                          {item.name}
+                        </p>
+
+                        <p className="text-[10px] font-mono text-zinc-500 truncate">
+                          {item.role}
+                        </p>
+                      </div>
                     </div>
-                  );
-                })}
+
+                    <span className="text-[10px] font-mono text-amber-400/80 px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.06] shrink-0 ml-2">
+                      {item.level}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* RIGHT AREA: 3D GOLD OBJECT & ORBITAL NODES */}
-        <div className="lg:col-span-5 sticky top-28 space-y-4">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-400">
-              <span className="w-6 h-px bg-amber-400" />
-              <span>CORE ARCHITECTURAL SCULPTURE</span>
-            </div>
-
-            <p className="text-xs text-zinc-400 font-sans">
-              Real-time procedural 3D model connecting front-end, back-end, and
-              cloud systems.
-            </p>
           </div>
-
-          <TechStack3DViewer
-            activeCategory={activeTab}
-            hoveredTech={hoveredTech}
-            onSelectTech={(name) => setHoveredTech(name)}
-          />
-
-          {/* Quick Technical Architecture Metrics */}
-          <div className="grid grid-cols-3 gap-2.5 pt-1">
-            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.07] text-center">
-              <p className="text-[10px] font-mono text-zinc-500 uppercase">
-                Latency
-              </p>
-              <p className="text-xs sm:text-sm font-mono font-bold text-amber-400">
-                &lt; 16ms
-              </p>
-            </div>
-
-            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.07] text-center">
-              <p className="text-[10px] font-mono text-zinc-500 uppercase">
-                Architecture
-              </p>
-              <p className="text-xs sm:text-sm font-mono font-bold text-white">
-                Full-Stack
-              </p>
-            </div>
-
-            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.07] text-center">
-              <p className="text-[10px] font-mono text-zinc-500 uppercase">
-                Sync State
-              </p>
-              <p className="text-xs sm:text-sm font-mono font-bold text-emerald-400">
-                Reactive
-              </p>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
