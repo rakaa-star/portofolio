@@ -7,7 +7,6 @@ import AosProvider from "@/components/AosProvider";
 import InteractiveBackground from "@/components/InteractiveBackground";
 import { LanguageProvider } from "@/lib/languageContext";
 import CvModal from "@/components/CvModal";
-import CustomCursor from "@/components/CustomCursor";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
@@ -49,9 +48,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#0A0A0C] text-[#F8FAFC] font-sans tracking-normal selection:bg-[#F59E0B] selection:text-[#0A0A0C] relative overflow-x-hidden">
         <LanguageProvider>
           <AosProvider>
-            {/* Custom Interactive Cursor */}
-            <CustomCursor />
-
             {/* Obsidian Ambient Texture & WebGL 3D Canvas Layer */}
             <InteractiveBackground />
 

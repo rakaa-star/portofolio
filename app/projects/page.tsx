@@ -86,7 +86,7 @@ export default function ProjectsPage() {
           <p className="text-slate-400 text-xs sm:text-sm">Coba gunakan kata kunci atau teknologi lain.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {filteredProjects.map((proj, idx) => (
             <ScrollCardReveal
               key={idx}

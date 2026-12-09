@@ -40,7 +40,7 @@ export default function MagneticButton({
         target={target}
         rel={rel}
         title={title}
-        className={`relative inline-flex items-center justify-center cursor-pointer select-none transition-all duration-200 active:scale-95 ${className}`}
+        className={`relative inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-200 ${className}`}
       >
         <span className={innerClassName} style={innerStyle}>{children}</span>
       </a>
@@ -52,7 +52,7 @@ export default function MagneticButton({
       type={type}
       onClick={onClick}
       title={title}
-      className={`relative inline-flex items-center justify-center cursor-pointer select-none transition-all duration-200 active:scale-95 ${className}`}
+      className={`relative inline-flex items-center justify-center cursor-pointer select-none transition-colors duration-200 ${className}`}
     >
       <span className={innerClassName} style={innerStyle}>{children}</span>
     </button>

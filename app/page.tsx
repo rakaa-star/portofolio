@@ -24,9 +24,10 @@ export default function Home() {
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Projects Filter & Search State
+  // Projects Filter, Search & Show More State
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [showAllProjects, setShowAllProjects] = useState(false);
 
   // Engineering Workflow Active Stage
   const [activePrinciple, setActivePrinciple] = useState(0);
@@ -112,6 +113,18 @@ export default function Home() {
       );
     return matchesCategory && matchesSearch;
   });
+
+  const isFilteringProjects =
+    selectedCategory !== "all" || searchQuery.trim() !== "";
+  const INITIAL_PROJECT_COUNT = 2;
+  const displayedProjects =
+    showAllProjects || isFilteringProjects
+      ? filteredProjects
+      : filteredProjects.slice(0, INITIAL_PROJECT_COUNT);
+  const remainingProjectsCount = Math.max(
+    0,
+    filteredProjects.length - INITIAL_PROJECT_COUNT
+  );
 
   // Form Submit Handler (Supabase)
   const handleSubmit = async (e: React.FormEvent) => {
@@ -769,19 +782,56 @@ export default function Home() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredProjects.map((proj, idx) => (
-                <ScrollCardReveal
-                  key={idx}
-                  delay={idx * 60}
-                  rotation={idx % 2 === 0 ? 0.8 : -0.8}
-                >
-                  <ProjectCard
-                    proj={proj}
-                    idx={idx}
-                  />
-                </ScrollCardReveal>
-              ))}
+            <div className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                {displayedProjects.map((proj, idx) => (
+                  <ScrollCardReveal
+                    key={idx}
+                    delay={idx * 60}
+                    rotation={idx % 2 === 0 ? 0.6 : -0.6}
+                  >
+                    <ProjectCard
+                      proj={proj}
+                      idx={idx}
+                    />
+                  </ScrollCardReveal>
+                ))}
+              </div>
+
+              {!isFilteringProjects && remainingProjectsCount > 0 && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllProjects((prev) => !prev)}
+                    className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.03] hover:bg-amber-400/10 border border-white/[0.1] hover:border-amber-400/40 text-xs sm:text-sm font-mono text-zinc-200 hover:text-amber-300 transition-all duration-300 cursor-pointer"
+                  >
+                    <span>
+                      {showAllProjects
+                        ? lang === "id"
+                          ? "Tampilkan Lebih Sedikit"
+                          : "Show Fewer"
+                        : lang === "id"
+                        ? `Lihat Semua Proyek (+${remainingProjectsCount})`
+                        : `View All Projects (+${remainingProjectsCount})`}
+                    </span>
+                    <svg
+                      className={`w-4 h-4 text-amber-400 transition-transform duration-300 ${
+                        showAllProjects ? "rotate-180" : "group-hover:translate-y-0.5"
+                      }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M19 9l-7 7-7-7"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </section>

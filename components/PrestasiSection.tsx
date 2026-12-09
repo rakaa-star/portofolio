@@ -1,14 +1,11 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import Image from "next/image";
 import { useLanguage } from "@/lib/languageContext";
 import { AchievementItemTranslation } from "@/lib/translations";
 import CertificateModal from "@/components/CertificateModal";
 import PrestasiCard from "@/components/PrestasiCard";
 import ScrollCardReveal from "@/components/ScrollCardReveal";
-import GlareCard from "@/components/GlareCard";
-import MagneticButton from "@/components/MagneticButton";
 
 interface PrestasiSectionProps {
   initialDisplayCount?: number;
@@ -16,8 +13,8 @@ interface PrestasiSectionProps {
 }
 
 export default function PrestasiSection({
-  initialDisplayCount = 6,
-  showAllByDefault = true,
+  initialDisplayCount = 3,
+  showAllByDefault = false,
 }: PrestasiSectionProps) {
   const { t } = useLanguage();
 
@@ -83,9 +80,11 @@ export default function PrestasiSection({
   };
 
   const isFilteringOrSearching = selectedCategory !== "all" || searchQuery.trim() !== "";
-  const featuredItem = !isFilteringOrSearching && filteredItems.length > 0 ? filteredItems[0] : null;
-  const standardItems = featuredItem ? filteredItems.slice(1) : filteredItems;
-  const displayedItems = showAll ? standardItems : standardItems.slice(0, 4);
+  const shouldShowAll = showAll || isFilteringOrSearching;
+  const displayedItems = shouldShowAll
+    ? filteredItems
+    : filteredItems.slice(0, initialDisplayCount);
+  const remainingCount = Math.max(0, filteredItems.length - initialDisplayCount);
 
   return (
     <section
@@ -211,21 +210,54 @@ export default function PrestasiSection({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredItems.map((item, index) => (
-            <ScrollCardReveal
-              key={item.id}
-              delay={index * 60}
-              rotation={index % 2 === 0 ? 0.8 : -0.8}
-            >
-              <PrestasiCard
-                item={item}
-                index={index}
-                onOpen={openCertificate}
-                inspectLabel={t.achievements.inspectBtn}
-              />
-            </ScrollCardReveal>
-          ))}
+        <div className="space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayedItems.map((item, index) => (
+              <ScrollCardReveal
+                key={item.id}
+                delay={index * 60}
+                rotation={index % 2 === 0 ? 0.8 : -0.8}
+              >
+                <PrestasiCard
+                  item={item}
+                  index={index}
+                  onOpen={openCertificate}
+                  inspectLabel={t.achievements.inspectBtn}
+                />
+              </ScrollCardReveal>
+            ))}
+          </div>
+
+          {!isFilteringOrSearching && remainingCount > 0 && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white/[0.03] hover:bg-amber-400/10 border border-white/[0.1] hover:border-amber-400/40 text-xs sm:text-sm font-mono text-zinc-200 hover:text-amber-300 transition-all duration-300 cursor-pointer"
+              >
+                <span>
+                  {showAll
+                    ? t.achievements.viewLessBtn
+                    : `${t.achievements.viewAllBtn} (+${remainingCount})`}
+                </span>
+                <svg
+                  className={`w-4 h-4 text-amber-400 transition-transform duration-300 ${
+                    showAll ? "rotate-180" : "group-hover:translate-y-0.5"
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+            </div>
+          )}
         </div>
       )}
 

@@ -7,12 +7,12 @@ interface TechGroup {
   category: "frontend" | "backend" | "database" | "design" | "tools";
   categoryLabelId: string;
   categoryLabelEn: string;
-  domainCode: string;
+  domainNumber: string;
   description: string;
   items: {
     name: string;
     role: string;
-    level: string;
+    isCore?: boolean;
   }[];
 }
 
@@ -21,66 +21,62 @@ const TECH_INDEX_GROUPS: TechGroup[] = [
     category: "frontend",
     categoryLabelId: "Front-End Architecture",
     categoryLabelEn: "Front-End Architecture",
-    domainCode: "DOMAIN_01",
+    domainNumber: "01",
     description:
       "Component modularity, server-rendered apps, and responsive UI craft.",
     items: [
-      { name: "React.js", role: "Component Architecture", level: "Primary" },
-      { name: "Next.js", role: "App Router & SSR", level: "Primary" },
-      { name: "TypeScript", role: "Static Type Safety", level: "Core" },
-      { name: "Tailwind CSS", role: "Utility Styling", level: "Primary" },
-      { name: "Vue.js", role: "Reactive Interfaces", level: "Proficient" },
-      { name: "HTML5", role: "Semantic Markup", level: "Standard" },
-      { name: "CSS3", role: "Layout & Animations", level: "Standard" },
-      { name: "JavaScript", role: "Modern ES6+ Logic", level: "Core" },
+      { name: "React.js", role: "Component Architecture", isCore: true },
+      { name: "Next.js", role: "App Router & SSR", isCore: true },
+      { name: "TypeScript", role: "Static Type Safety", isCore: true },
+      { name: "Tailwind CSS", role: "Utility Styling", isCore: true },
+      { name: "Vue.js", role: "Reactive Interfaces" },
+      { name: "JavaScript", role: "Modern ES6+ Logic", isCore: true },
+      { name: "HTML5", role: "Semantic Markup" },
+      { name: "CSS3", role: "Layout & Animations" },
     ],
   },
   {
     category: "backend",
     categoryLabelId: "Back-End & Systems",
     categoryLabelEn: "Back-End & Systems",
-    domainCode: "DOMAIN_02",
+    domainNumber: "02",
     description:
       "Scalable server environments, REST contracts, and MVC logic.",
     items: [
-      { name: "PHP", role: "Server-side Language", level: "Production" },
-      { name: "Laravel", role: "MVC Framework", level: "Primary" },
-      { name: "Node.js", role: "Runtime Environment", level: "Proficient" },
-      { name: "REST APIs", role: "Data Architecture", level: "Primary" },
+      { name: "PHP", role: "Server-side Language" },
+      { name: "Laravel", role: "MVC Framework", isCore: true },
+      { name: "Node.js", role: "Runtime Environment" },
+      { name: "REST APIs", role: "Data Architecture", isCore: true },
     ],
   },
   {
     category: "database",
     categoryLabelId: "Database & Cloud",
     categoryLabelEn: "Database & Cloud",
-    domainCode: "DOMAIN_03",
+    domainNumber: "03",
     description:
       "Structured relations, row-level security, and persistent stores.",
     items: [
-      { name: "MySQL", role: "Relational Database", level: "Production" },
-      { name: "Supabase", role: "PostgreSQL & Auth", level: "Primary" },
-      { name: "PostgreSQL", role: "Structured Data", level: "Core" },
+      { name: "MySQL", role: "Relational Database" },
+      { name: "Supabase", role: "PostgreSQL & Auth", isCore: true },
+      { name: "PostgreSQL", role: "Structured Data", isCore: true },
     ],
   },
   {
     category: "design",
     categoryLabelId: "Design & Tooling",
     categoryLabelEn: "Design & Tooling",
-    domainCode: "DOMAIN_04",
+    domainNumber: "04",
     description:
-      "User flow prototypes, design tokens, and aesthetic systems.",
+      "User flow prototypes, design tokens, version control, and deployment.",
     items: [
-      { name: "Figma", role: "Prototyping & Flow", level: "Primary" },
-      { name: "Design Tokens", role: "Design Guides", level: "Core" },
-      { name: "Git", role: "Version Control", level: "Standard" },
-      { name: "GitHub", role: "Collaborative Code", level: "Standard" },
-      { name: "Vercel", role: "Cloud Deployment", level: "Primary" },
-      { name: "VS Code", role: "Development Workflow", level: "Core" },
-      {
-        name: "Modern Motion Easing",
-        role: "Motion Curves",
-        level: "Refined",
-      },
+      { name: "Figma", role: "Prototyping & Flow", isCore: true },
+      { name: "Design Tokens", role: "Design Guides" },
+      { name: "Git", role: "Version Control" },
+      { name: "GitHub", role: "Collaborative Code" },
+      { name: "Vercel", role: "Cloud Deployment", isCore: true },
+      { name: "VS Code", role: "Development Workflow" },
+      { name: "Modern Motion Easing", role: "Motion Curves" },
     ],
   },
 ];
@@ -89,7 +85,7 @@ interface InteractiveToolsProps {
   tools?: string[];
 }
 
-export default function InteractiveTools({ }: InteractiveToolsProps) {
+export default function InteractiveTools({}: InteractiveToolsProps) {
   const [activeTab, setActiveTab] = useState<string>("all");
 
   const filteredGroups =
@@ -98,118 +94,121 @@ export default function InteractiveTools({ }: InteractiveToolsProps) {
       : TECH_INDEX_GROUPS.filter((group) => group.category === activeTab);
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
-      {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-start gap-2 border-b border-white/[0.07] pb-4">
-        <button
-          type="button"
-          onClick={() => setActiveTab("all")}
-          className={`px-4 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-all duration-300 cursor-pointer ${
-            activeTab === "all"
-              ? "bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-400/20"
-              : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
-          }`}
-        >
-          All Architectures
-        </button>
-
-        {TECH_INDEX_GROUPS.map((group) => (
+    <div className="space-y-10 max-w-6xl mx-auto">
+      {/* Category Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            key={group.category}
             type="button"
-            onClick={() => setActiveTab(group.category)}
-            className={`px-4 py-1.5 rounded-md text-xs font-mono tracking-wider uppercase transition-all duration-300 cursor-pointer ${
-              activeTab === group.category
-                ? "bg-amber-400 text-zinc-950 font-bold shadow-md shadow-amber-400/20"
+            onClick={() => setActiveTab("all")}
+            className={`px-4 py-2 rounded-full text-xs font-mono tracking-wide transition-colors duration-200 cursor-pointer ${
+              activeTab === "all"
+                ? "bg-amber-400 text-zinc-950 font-bold"
                 : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
             }`}
           >
-            {group.categoryLabelEn}
+            All Domains
           </button>
-        ))}
+
+          {TECH_INDEX_GROUPS.map((group) => {
+            const isActive = activeTab === group.category;
+            return (
+              <button
+                key={group.category}
+                type="button"
+                onClick={() => setActiveTab(group.category)}
+                className={`px-4 py-2 rounded-full text-xs font-mono tracking-wide transition-colors duration-200 cursor-pointer flex items-center gap-2 ${
+                  isActive
+                    ? "bg-amber-400 text-zinc-950 font-bold"
+                    : "bg-white/[0.03] text-zinc-400 border border-white/[0.08] hover:border-amber-400/40 hover:text-white"
+                }`}
+              >
+                <span>{group.categoryLabelEn}</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                    isActive
+                      ? "bg-zinc-950/15 text-zinc-950"
+                      : "bg-white/[0.06] text-zinc-400"
+                  }`}
+                >
+                  {group.items.length}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Structured Technology Groups Grid */}
-      <div
-        className={`grid gap-6 ${
-          filteredGroups.length > 1
-            ? "grid-cols-1 lg:grid-cols-2"
-            : "grid-cols-1"
-        }`}
-      >
-        {filteredGroups.map((group) => (
-          <div
-            key={group.category}
-            className="rounded-2xl bg-[#0c0c0e]/95 backdrop-blur-md border border-white/[0.08] p-5 sm:p-6 space-y-4 hover:border-amber-400/25 transition-all duration-300 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.7)] group relative overflow-hidden flex flex-col justify-between"
-          >
-            {/* Top Hairline Accent */}
+      {/* Editorial Domain Bands (No Nested Boxes, Clean Breathing Room) */}
+      <div className="divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+        {filteredGroups.map((group) => {
+          const gridColsClass =
+            group.items.length === 3
+              ? "grid-cols-1 sm:grid-cols-3"
+              : group.items.length === 4
+              ? "grid-cols-1 sm:grid-cols-2"
+              : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-3";
+
+          return (
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.12] to-transparent group-hover:via-amber-400/30 transition-all duration-500"
-            />
-
-            <div className="space-y-4">
-              {/* Group Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/[0.07] pb-3.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-mono text-[10px] text-amber-400 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded">
-                    {group.domainCode}
+              key={group.category}
+              className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
+            >
+              {/* Left Column: Domain Title & Context */}
+              <div className="lg:col-span-4 space-y-2.5">
+                <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-amber-400">
+                  <span>{group.domainNumber}</span>
+                  <span className="w-4 h-px bg-amber-400/50" />
+                  <span className="text-zinc-500">
+                    {group.items.length} Technologies
                   </span>
-
-                  <h4 className="font-sans font-bold text-base sm:text-lg text-white group-hover:text-amber-400 transition-colors">
-                    {group.categoryLabelEn}
-                  </h4>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-zinc-400">
-                    {group.items.length} Modules
-                  </span>
+                <h4 className="font-sans font-bold text-xl sm:text-2xl text-white tracking-tight">
+                  {group.categoryLabelEn}
+                </h4>
 
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                </div>
+                <p className="text-sm text-zinc-400 font-sans leading-relaxed max-w-sm">
+                  {group.description}
+                </p>
               </div>
 
-              {/* Description */}
-              <p className="text-xs text-zinc-400 font-sans leading-relaxed">
-                {group.description}
-              </p>
-
-              {/* Technology Modules Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              {/* Right Column: Spacious, Uncluttered Tech Items */}
+              <div className={`lg:col-span-8 grid gap-3 ${gridColsClass}`}>
                 {group.items.map((item, i) => (
                   <div
                     key={i}
-                    className="group/item flex items-center justify-between p-2.5 rounded-xl border bg-white/[0.02] border-white/[0.05] hover:border-amber-400/30 hover:bg-amber-400/[0.05] transition-all duration-200 cursor-default"
+                    className="group flex items-center gap-3.5 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:bg-white/[0.045] hover:border-amber-400/30 transition-all duration-200"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-white/[0.03] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover/item:border-amber-400/40 group-hover/item:bg-amber-400/[0.06] transition-colors">
-                        <TechIcon
-                          name={item.name}
-                          className="w-3.5 h-3.5 text-zinc-300 group-hover/item:text-amber-400 transition-colors"
-                        />
-                      </div>
-
-                      <div className="truncate">
-                        <p className="text-xs font-sans font-medium text-zinc-200 group-hover/item:text-white transition-colors truncate">
-                          {item.name}
-                        </p>
-
-                        <p className="text-[10px] font-mono text-zinc-500 truncate">
-                          {item.role}
-                        </p>
-                      </div>
+                    <div className="w-9 h-9 rounded-lg bg-[#121216] border border-white/[0.08] flex items-center justify-center shrink-0 group-hover:border-amber-400/40 transition-colors">
+                      <TechIcon
+                        name={item.name}
+                        className="w-4 h-4 text-zinc-300 group-hover:text-amber-400 transition-colors"
+                      />
                     </div>
 
-                    <span className="text-[10px] font-mono text-amber-400/80 px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.06] shrink-0 ml-2">
-                      {item.level}
-                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <p className="text-sm font-sans font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                          {item.name}
+                        </p>
+                        {item.isCore && (
+                          <span
+                            title="Core Stack"
+                            className="w-1.5 h-1.5 rounded-full bg-amber-400/80 shrink-0"
+                          />
+                        )}
+                      </div>
+                      <p className="text-xs font-mono text-zinc-400 mt-0.5">
+                        {item.role}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
