@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/languageContext";
 import HeaderActions from "@/components/HeaderActions";
@@ -79,24 +78,14 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, "home")}
-          className="group flex items-center gap-3 cursor-pointer select-none"
+          className="group flex items-center cursor-pointer select-none"
         >
-          <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-white/10 bg-white/[0.04] p-1 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
-            <Image
-              src="/rf-logo.png"
-              alt="Raka Febrian Logo"
-              width={24}
-              height={24}
-              priority
-              className="object-contain"
-            />
-          </div>
           <div className="flex flex-col">
             <span className="font-sans font-bold text-base sm:text-lg text-white tracking-tight group-hover:text-amber-400 transition-colors">
               Raka Febrian<span className="text-amber-500">.</span>
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 -mt-0.5">
-              UI Engineer
+              Front-End & UX
             </span>
           </div>
         </a>

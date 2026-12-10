@@ -31,8 +31,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Raka Febrian Ardi P. — Front-End Developer & UI Engineer",
-  description: "Portfolio of Raka Febrian Ardi P. — Front-End Developer, UI Engineer, and UI/UX Designer crafting architectural web interfaces, interactive design systems, and modern digital products.",
+  title: "Raka Febrian Ardi P. — Front-End Developer & UX Researcher",
+  description: "Portfolio of Raka Febrian Ardi P. — Front-End Developer, UX Researcher, and UI/UX Designer crafting user-validated web interfaces, intuitive user flows, and modern digital products.",
 };
 
 export default function RootLayout({
@@ -53,7 +53,7 @@ export default function RootLayout({
 
             {/* Modern Glassmorphic Navbar */}
             <Navbar />
-            
+
             <main className="flex-1 w-full relative z-10 pt-20 sm:pt-24">
               {children}
             </main>

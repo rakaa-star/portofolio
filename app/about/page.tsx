@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -91,22 +90,12 @@ export default function AboutPage() {
               </div>
 
               <div className="relative h-full flex flex-col items-center justify-center text-center p-4">
-                <div className="relative w-24 h-24 mb-4 rounded-2xl overflow-hidden border border-white/10 bg-white/[0.04] p-3">
-                  <Image
-                    src="/rf-logo.png"
-                    alt="Raka Febrian Logo"
-                    fill
-                    className="object-contain p-2"
-                    sizes="96px"
-                  />
-                </div>
-
-                <p className="text-xl font-sans font-bold text-white">
-                  Raka Febrian
+                <p className="text-2xl font-sans font-bold text-white">
+                  Raka Febrian<span className="text-amber-500">.</span>
                 </p>
 
-                <p className="mt-1 text-xs uppercase tracking-[0.2em] text-amber-400 font-mono font-semibold">
-                  Software & UI Engineer
+                <p className="mt-1.5 text-xs uppercase tracking-[0.2em] text-amber-400 font-mono font-semibold">
+                  Front-End & UX Researcher
                 </p>
 
                 <div className="mt-8 pt-4 w-full flex items-center justify-between border-t border-white/[0.08] text-[11px] font-mono text-slate-400">

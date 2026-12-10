@@ -229,13 +229,13 @@ export default function Home() {
     },
     {
       number: "02",
-      title: lang === "id" ? "Fungsi & Estetika Seimbang" : "Function & Aesthetic in Balance",
-      subtitle: lang === "id" ? "Desain Antarmuka Terarah" : "Purposeful Interface Design",
+      title: lang === "id" ? "Riset UX & Desain UI/UX Seimbang" : "UX Research & UI/UX Balance",
+      subtitle: lang === "id" ? "Riset Pengguna & Antarmuka" : "User Research & UI/UX Design",
       description:
         lang === "id"
-          ? "Estetika bukan sekadar dekorasi visual, melainkan panduan navigasi yang memperjelas hierarki informasi dan mempermudah kenyamanan pengguna."
-          : "Visual craft is not decorative surface; it is navigation clarity. Hierarchy, contrast, and typography guide human attention effortlessly.",
-      tags: ["UI Craft", "Typography Scale", "Design Systems"],
+          ? "Memadukan riset kebutuhan pengguna, pemetaan user flow, dan desain UI/UX di Figma agar setiap antarmuka mudah dipahami dan nyaman digunakan."
+          : "Combining user needs research, user flow mapping, and UI/UX design in Figma so every interface feels clear, intuitive, and effortless to use.",
+      tags: ["UX Research", "User Flow", "UI/UX Design"],
     },
     {
       number: "03",
@@ -308,7 +308,7 @@ export default function Home() {
                   {t.hero.rolePrefix}:
                 </span>
                 <span className="text-white font-semibold tracking-wide">
-                  {displayText || "Front-End Developer & UI Engineer"}
+                  {displayText || "Front-End Developer"}
                 </span>
                 <span className="w-2 h-4 bg-amber-400 animate-pulse rounded-xs" />
               </TextReveal>
@@ -414,7 +414,7 @@ export default function Home() {
                         Raka Febrian
                       </p>
                       <p className="text-xs text-amber-400 font-mono mt-0.5">
-                        Front-End & UI Engineer
+                        Front-End & UX Researcher
                       </p>
                     </div>
 
@@ -853,7 +853,7 @@ export default function Home() {
                   <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-slate-950 p-2 border border-white/10 shadow-2xl group-hover:border-amber-400/50 transition-colors">
                     <div className="relative w-full h-full rounded-2xl overflow-hidden bg-[#0A0A0C]">
                       <Image
-                        src="/image raka/2fc2d00b-c3a3-42fc-ad07-3856560d3bf5.png"
+                        src="/image raka/raka-telkom-portrait.jpg"
                         alt={t.profileSpotlight.name}
                         fill
                         className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
@@ -865,7 +865,7 @@ export default function Home() {
                           {t.profileSpotlight.name}
                         </p>
                         <p className="text-xs text-amber-400 font-mono mt-0.5">
-                          Front-End & UI Engineer
+                          Front-End & UX Researcher
                         </p>
                       </div>
                     </div>

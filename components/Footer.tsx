@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/languageContext";
 
@@ -61,24 +60,13 @@ export default function Footer() {
           
           {/* Column 1: Brand Info (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-white/10 bg-white/[0.04] p-1 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105">
-                <Image
-                  src="/rf-logo.png"
-                  alt="Raka Febrian Logo"
-                  width={30}
-                  height={30}
-                  className="object-contain"
-                />
-              </div>
-              <div>
-                <h3 className="text-lg font-sans font-bold text-white tracking-tight">
-                  Raka Febrian<span className="text-amber-500">.</span>
-                </h3>
-                <p className="text-xs font-mono text-amber-400 font-semibold">
-                  {t.footer.role}
-                </p>
-              </div>
+            <div>
+              <h3 className="text-lg font-sans font-bold text-white tracking-tight">
+                Raka Febrian<span className="text-amber-500">.</span>
+              </h3>
+              <p className="text-xs font-mono text-amber-400 font-semibold mt-0.5">
+                {t.footer.role}
+              </p>
             </div>
 
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-sm font-sans font-normal">

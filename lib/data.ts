@@ -249,12 +249,28 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const EDUCATION_TIMELINE: EducationItem[] = [
   {
-    type: "Education",
-    title: "Sistem Informasi, Jaringan & Aplikasi (SIJA)",
+    type: "Achievement",
+    title: "Semifinalis High School Business Plan Competition",
+    institution: "BRAND UI 2025 - Universitas Indonesia",
+    period: "2025",
+    description: "Inovasi solusi bisnis tantangan perkotaan dalam kompetisi nasional tingkat SMA.",
+    tags: ["Business Plan", "UI 2025", "Semifinalis"],
+  },
+  {
+    type: "Certification",
+    title: "Azure AI Fundamentals (AI-900) Prep Certification",
+    institution: "Microsoft x KOMDIGI",
+    period: "2025",
+    description: "Sertifikasi keahlian fondasi Artificial Intelligence, Machine Learning, Computer Vision, dan NLP.",
+    tags: ["Cloud", "AI-900", "Fundamentals"],
+  },
+  {
+    type: "Achievement",
+    title: "Project Terbaik 3 Ujian Kenaikan Level 2 SIJA",
     institution: "SMK Telkom Sidoarjo",
-    period: "2023 - Sekarang",
-    description: "Fokus pada Rekayasa Perangkat Lunak, Struktur Data, Pemrograman Web Modern, Jaringan Komputer, dan Cloud.",
-    tags: ["Software Engineering", "Web Dev", "Cloud & Networking"],
+    period: "Juni 2026",
+    description: "Penghargaan atas ide project inovatif digitalisasi sistem pelayanan Desa Sawotratap.",
+    tags: ["Inovasi", "UI/UX", "SIJA"],
   },
   {
     type: "Achievement",
@@ -273,26 +289,12 @@ export const EDUCATION_TIMELINE: EducationItem[] = [
     tags: ["Web Development", "Digital Ecosystem", "UINIC 8.0"],
   },
   {
-    type: "Achievement",
-    title: "Project Terbaik 3 Ujian Kenaikan Level 2 SIJA",
+    type: "Education",
+    title: "Sistem Informasi, Jaringan & Aplikasi (SIJA)",
     institution: "SMK Telkom Sidoarjo",
-    period: "Juni 2026",
-    description: "Penghargaan atas ide project inovatif digitalisasi sistem pelayanan Desa Sawotratap.",
-    tags: ["Inovasi", "UI/UX", "SIJA"],
-  },
-  {
-    type: "Achievement",
-    title: "Semifinalis High School Business Plan Competition",
-    institution: "BRAND UI 2025 - Universitas Indonesia",
-    period: "2025",
-    description: "Inovasi solusi bisnis tantangan perkotaan dalam kompetisi nasional tingkat SMA.",
-  },
-  {
-    type: "Certification",
-    title: "Azure AI Fundamentals (AI-900) Prep Certification",
-    institution: "Microsoft x KOMDIGI",
-    period: "2025",
-    description: "Sertifikasi keahlian fondasi Artificial Intelligence, Machine Learning, Computer Vision, dan NLP.",
+    period: "2024 - Sekarang",
+    description: "Fokus pada Rekayasa Perangkat Lunak, Struktur Data, Pemrograman Web Modern, Jaringan Komputer, dan Cloud.",
+    tags: ["Software Engineering", "Web Dev", "Cloud & Networking"],
   },
 ];
 
