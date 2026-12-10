@@ -211,10 +211,10 @@ export default function CvModal() {
         </div>
 
         {/* Modal 2-Column Body */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 overflow-y-auto flex-1 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-y-auto lg:overflow-hidden flex-1 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
           
           {/* Left Column: Metadata & Format Picker */}
-          <div className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between space-y-4 bg-[#0E1217]">
+          <div className="lg:col-span-4 p-5 sm:p-6 flex flex-col justify-between space-y-4 bg-[#0E1217] lg:overflow-y-auto custom-scrollbar">
             <div className="space-y-4">
               <div className="space-y-1">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
@@ -272,9 +272,9 @@ export default function CvModal() {
           </div>
 
           {/* Right Column: CV Preview Canvas */}
-          <div className="lg:col-span-8 p-4 sm:p-6 bg-[#0A0A0C] flex flex-col space-y-3">
+          <div className="lg:col-span-8 p-4 sm:p-6 bg-[#0A0A0C] flex flex-col space-y-3 min-h-0 lg:overflow-hidden">
             {/* Zoom Controls Bar */}
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-400">
+            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-400 shrink-0">
               <span className="font-mono text-[11px] text-white">{currentDoc.title}</span>
               
               <div className="flex items-center gap-2">
@@ -308,7 +308,7 @@ export default function CvModal() {
             {/* Document Canvas Sheet */}
             <div
               ref={scrollContainerRef}
-              className="flex justify-center p-3 sm:p-4 bg-black/60 rounded-2xl border border-white/10 overflow-y-auto max-h-[70vh] custom-scrollbar"
+              className="block p-3 sm:p-4 pb-6 bg-black/60 rounded-2xl border border-white/10 lg:flex-1 lg:min-h-0 lg:overflow-y-auto custom-scrollbar"
             >
               <div
                 style={{
@@ -316,7 +316,7 @@ export default function CvModal() {
                   maxWidth: `${Math.round(680 * (zoomLevel / 100))}px`,
                   transition: "max-width 0.2s ease-out",
                 }}
-                className="rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-white"
+                className="mx-auto rounded-xl overflow-hidden shadow-2xl border border-white/20 bg-white"
               >
                 <Image
                   src={currentDoc.file}
@@ -325,7 +325,7 @@ export default function CvModal() {
                   height={2048}
                   unoptimized={true}
                   priority={true}
-                  className="w-full h-auto block select-none object-contain"
+                  className="w-full h-auto block select-none"
                 />
               </div>
             </div>

@@ -183,6 +183,24 @@ export function TechIcon({ name, className = "w-5 h-5" }: { name: string; classN
           <path d="M12 2L22 20H2L12 2Z" />
         </svg>
       );
+    case "stitch":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="8" height="16" rx="2.5" stroke="#60A5FA" strokeWidth="1.8" />
+          <rect x="13" y="4" width="8" height="16" rx="2.5" stroke="#A78BFA" strokeWidth="1.8" />
+          <path d="M8.5 9.5H15.5M8.5 14.5H15.5" stroke="#F59E0B" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      );
+    case "antigravity":
+      return (
+        <svg className={className} viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 3L4.5 19.5H8.3L12 11.2L15.7 19.5H19.5L12 3Z"
+            fill="#F59E0B"
+          />
+          <circle cx="12" cy="17" r="2" fill="#FFFFFF" />
+        </svg>
+      );
     default:
       return (
         <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">

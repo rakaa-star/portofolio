@@ -204,15 +204,15 @@ export default function Home() {
   const SKILL_ROWS = [
     {
       category: "FRONT-END ARCHITECTURE",
-      items: "React.js · Next.js · TypeScript · Tailwind CSS · Vue.js · HTML5/CSS3",
+      items: "React.js · Next.js · Tailwind CSS · JavaScript · HTML5/CSS3",
     },
     {
       category: "BACK-END & DATABASE",
-      items: "PHP · Laravel · Node.js · REST APIs · PostgreSQL / Supabase · MySQL",
+      items: "PHP · Laravel · Node.js · REST APIs · Supabase · MySQL",
     },
     {
       category: "DESIGN & TOOLING",
-      items: "Figma · Design Tokens · Git & GitHub · Modern Motion Easing · Vercel",
+      items: "Figma · Stitch · Antigravity · GitHub · Vercel · VS Code",
     },
   ];
 

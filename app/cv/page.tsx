@@ -382,14 +382,14 @@ export default function CvPage() {
             </div>
 
             {/* Document Canvas Sheet */}
-            <div className="flex justify-center p-4 sm:p-7 bg-black/60 rounded-3xl border border-white/10 shadow-2xl overflow-y-auto max-h-[85vh] custom-scrollbar">
+            <div className="block p-4 sm:p-7 bg-black/60 rounded-3xl border border-white/10 shadow-2xl overflow-y-auto max-h-[85vh] custom-scrollbar">
               <div
                 style={{
                   width: "100%",
                   maxWidth: `${Math.round(760 * (zoomLevel / 100))}px`,
                   transition: "max-width 0.25s ease-out",
                 }}
-                className="rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white group my-2"
+                className="mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white group my-2"
               >
                 <div className="w-full bg-white relative">
                   <Image

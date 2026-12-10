@@ -54,16 +54,17 @@ export interface ProjectItem {
 export const TECH_STACK: TechItem[] = [
   { name: "React.js", category: "frontend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "Next.js", category: "frontend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
-  { name: "TypeScript", category: "frontend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
+  { name: "JavaScript", category: "frontend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "Node.js", category: "backend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "PHP", category: "backend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "Laravel", category: "backend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "MySQL", category: "backend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "Supabase", category: "backend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "Tailwind CSS", category: "frontend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
-  { name: "Vue.js", category: "frontend", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
-  { name: "Git & GitHub", category: "tools", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
   { name: "Figma", category: "tools", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
+  { name: "Stitch", category: "tools", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
+  { name: "Antigravity", category: "tools", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
+  { name: "GitHub", category: "tools", bg: "bg-[#14221E] border-[#B49A67]/20 text-[#F3EFE6]" },
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
